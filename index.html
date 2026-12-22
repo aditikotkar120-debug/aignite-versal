@@ -3,110 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Helper</title>
+<title>DukaanBoost AI</title>
 <style>
-:root{--bg1:#0f172a;--bg2:#312e81;--accent:#8b5cf6;--accent2:#06b6d4;--muted:#64748b}
+:root{--g1:#0f172a;--g2:#14532d;--accent:#16a34a;--muted:#64748b}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));min-height:100vh;color:#0f172a}
-.wrap{max-width:820px;margin:0 auto;padding:32px 16px 60px}
-.hero{text-align:center;color:#fff;margin-bottom:24px}
-.badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-size:13px;margin-bottom:14px}
-.hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;background:linear-gradient(90deg,#fff,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:0;opacity:.85;font-size:17px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,var(--g1),var(--g2));min-height:100vh;color:#0f172a}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 60px}
+.hero{text-align:center;color:#fff;margin-bottom:22px}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,6vw,44px);margin:0 0 8px;background:linear-gradient(90deg,#fff,#bbf7d0,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;opacity:.9;font-size:17px}
 .card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-label{font-weight:600;display:block;margin-bottom:8px}
-textarea{width:100%;min-height:130px;border:2px solid #e2e8f0;border-radius:14px;padding:14px;font-size:16px;font-family:inherit;resize:vertical;outline:none;transition:.2s}
-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(139,92,246,.15)}
-.row{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chip{border:1px solid #ddd6fe;background:#f5f3ff;color:#5b21b6;padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer;transition:.15s}
-.chip:hover{background:#ede9fe;transform:translateY(-1px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+label{font-weight:600;display:block;margin-bottom:6px;font-size:14px}
+input,select,textarea{width:100%;border:2px solid #e2e8f0;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;outline:none;transition:.2s;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.chips-title{margin:16px 0 6px;font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer;transition:.15s}
+.chip:hover{background:#dcfce7;transform:translateY(-1px)}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.primary{flex:1;min-width:160px;border:0;border-radius:14px;padding:14px 20px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.2s}
-.primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(139,92,246,.4)}
+.primary{flex:1;min-width:180px;border:0;border-radius:14px;padding:14px 20px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--accent),#059669);transition:.2s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(22,163,74,.4)}
 .primary:disabled{opacity:.6;cursor:wait;transform:none}
 .ghost{border:2px solid #e2e8f0;background:#fff;border-radius:14px;padding:12px 18px;font-weight:600;cursor:pointer}
-.result{margin-top:20px;display:none}
-.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.result-head h3{margin:0}
-.out{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;line-height:1.7;font-size:16px}
-.out h3{margin:16px 0 6px}
-.out ul{padding-left:22px;margin:8px 0}
-.out p{margin:8px 0}
 .loader{display:none;margin-top:20px;text-align:center;color:var(--muted)}
 .dots span{display:inline-block;width:10px;height:10px;margin:0 3px;border-radius:50%;background:var(--accent);animation:b 1s infinite}
 .dots span:nth-child(2){animation-delay:.15s}
 .dots span:nth-child(3){animation-delay:.3s}
 @keyframes b{0%,80%,100%{transform:scale(.6);opacity:.5}40%{transform:scale(1);opacity:1}}
 .err{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:12px;border-radius:12px;margin-top:16px;display:none}
-.foot{text-align:center;color:rgba(255,255,255,.7);margin-top:22px;font-size:13px}
+.result{margin-top:20px;display:none}
+.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.result-head h3{margin:0}
+.out{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;line-height:1.7;font-size:16px}
+.out h3{margin:18px 0 6px;color:#166534}
+.out ul{padding-left:22px;margin:8px 0}
+.out p{margin:8px 0}
+.foot{text-align:center;color:rgba(255,255,255,.75);margin-top:22px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <span class="badge" id="badge"></span>
-    <h1 id="title"></h1>
-    <p id="tagline"></p>
+    <span class="badge">🛒 AI for Small Shops</span>
+    <h1>DukaanBoost AI</h1>
+    <p>Apni dukaan ka online marketing plan, WhatsApp message aur Instagram ideas, 1 minute mein</p>
   </div>
+
   <div class="card">
-    <label id="label" for="inp"></label>
-    <textarea id="inp" maxlength="2000"></textarea>
-    <div class="row"><span>Tip: Ctrl + Enter dabao</span><span id="count">0/2000</span></div>
+    <div class="grid">
+      <div>
+        <label for="shop">Dukaan ka type</label>
+        <input id="shop" placeholder="Jaise: Kirana store">
+      </div>
+      <div>
+        <label for="city">Shehar</label>
+        <input id="city" placeholder="Jaise: Pune">
+      </div>
+      <div class="full">
+        <label for="products">Aap kya bechte hain?</label>
+        <textarea id="products" rows="3" placeholder="Jaise: atta, daal, chawal, biscuit, cold drinks"></textarea>
+      </div>
+      <div class="full">
+        <label for="budget">Marketing budget (mahine ka)</label>
+        <select id="budget">
+          <option value="Rs 0 (free tools only)">₹0 (sirf free tools)</option>
+          <option value="Rs 500">₹500 tak</option>
+          <option value="Rs 1000">₹1000 tak</option>
+          <option value="Rs 2000">₹2000 tak</option>
+          <option value="Rs 5000">₹5000 tak</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips-title">Example try karo:</div>
     <div class="chips" id="chips"></div>
+
     <div class="actions">
-      <button class="primary" id="go"></button>
+      <button class="primary" id="go">Marketing plan banao 🚀</button>
       <button class="ghost" id="clear">Clear</button>
     </div>
-    <div class="loader" id="loader"><div class="dots"><span></span><span></span><span></span></div><p>AI soch raha hai...</p></div>
+
+    <div class="loader" id="loader"><div class="dots"><span></span><span></span><span></span></div><p>AI plan bana raha hai...</p></div>
     <div class="err" id="err"></div>
+
     <div class="result" id="result">
-      <div class="result-head"><h3>Solution</h3><button class="ghost" id="copy">Copy</button></div>
+      <div class="result-head"><h3>Aapka Marketing Plan</h3><button class="ghost" id="copy">Copy</button></div>
       <div class="out" id="out"></div>
     </div>
   </div>
-  <div class="foot" id="footer"></div>
+  <div class="foot">Built for AIgnite 2026</div>
 </div>
+
 <script>
-const CONFIG = {
-  badge: "✨ AI Powered",
-  title: "AI Helper",
-  tagline: "Apni problem likho, AI turant solution dega",
-  label: "Apni problem likho",
-  placeholder: "Yahan likho...",
-  button: "Solution paao",
-  examples: ["Example 1", "Example 2", "Example 3"],
-  footer: "Built for AIgnite 2026"
-};
+const EXAMPLES = [
+  { shop: "Kirana store", city: "Pune", products: "atta, daal, chawal, biscuit, cold drinks", budget: "Rs 500" },
+  { shop: "Sweet shop", city: "Nagpur", products: "mithai, namkeen, dry fruits, festival gift boxes", budget: "Rs 1000" },
+  { shop: "Vegetable and fruit shop", city: "Indore", products: "fresh sabzi, seasonal fruits, home delivery", budget: "Rs 0 (free tools only)" }
+];
 
 const $ = id => document.getElementById(id);
-$("badge").textContent = CONFIG.badge;
-$("title").textContent = CONFIG.title;
-document.title = CONFIG.title;
-$("tagline").textContent = CONFIG.tagline;
-$("label").textContent = CONFIG.label;
-$("inp").placeholder = CONFIG.placeholder;
-$("go").textContent = CONFIG.button;
-$("footer").textContent = CONFIG.footer;
 
-CONFIG.examples.forEach(t => {
+EXAMPLES.forEach(ex => {
   const b = document.createElement("button");
   b.className = "chip";
-  b.textContent = t;
-  b.onclick = () => { $("inp").value = t; updateCount(); $("inp").focus(); };
+  b.textContent = ex.shop + ", " + ex.city;
+  b.onclick = () => {
+    $("shop").value = ex.shop;
+    $("city").value = ex.city;
+    $("products").value = ex.products;
+    $("budget").value = ex.budget;
+  };
   $("chips").appendChild(b);
 });
 
-function updateCount(){ $("count").textContent = $("inp").value.length + "/2000"; }
-$("inp").addEventListener("input", updateCount);
-$("inp").addEventListener("keydown", e => { if (e.ctrlKey && e.key === "Enter") go(); });
 $("clear").onclick = () => {
-  $("inp").value = ""; updateCount();
-  $("result").style.display = "none"; $("err").style.display = "none";
+  ["shop", "city", "products"].forEach(id => $(id).value = "");
+  $("result").style.display = "none";
+  $("err").style.display = "none";
 };
+
 $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText($("out").innerText); $("copy").textContent = "Copied ✓"; }
-  catch(e) { $("copy").textContent = "Copy nahi hua"; }
+  catch (e) { $("copy").textContent = "Copy nahi hua"; }
   setTimeout(() => $("copy").textContent = "Copy", 1500);
 };
 
@@ -130,9 +152,15 @@ function md(t){
 function showErr(m){ $("err").textContent = m; $("err").style.display = "block"; }
 
 async function go(){
-  const v = $("inp").value.trim();
+  const shop = $("shop").value.trim();
+  const city = $("city").value.trim();
+  const products = $("products").value.trim();
+  const budget = $("budget").value;
   $("err").style.display = "none";
-  if (!v) { showErr("Pehle kuch likho 🙂"); return; }
+  if (!shop || !city) { showErr("Dukaan ka type aur shehar zaroor likho 🙂"); return; }
+
+  const input = "Shop type: " + shop + "\nCity: " + city + "\nProducts: " + (products || "not given") + "\nMonthly marketing budget: " + budget;
+
   $("result").style.display = "none";
   $("loader").style.display = "block";
   $("go").disabled = true;
@@ -140,7 +168,7 @@ async function go(){
     const r = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ input: v })
+      body: JSON.stringify({ input })
     });
     const d = await r.json();
     if (!r.ok || d.error) throw new Error(typeof d.error === "string" ? d.error : "Kuch galat hua");
